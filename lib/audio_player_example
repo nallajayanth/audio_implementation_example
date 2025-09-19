@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+import 'package:audioplayers/audioplayers.dart';
+
+class AudioPlayerExample extends StatefulWidget {
+  @override
+  _AudioPlayerExampleState createState() => _AudioPlayerExampleState();
+}
+
+class _AudioPlayerExampleState extends State<AudioPlayerExample> {
+  final AudioPlayer _audioPlayer = AudioPlayer();
+  bool isPlaying = false;
+
+  Future<void> _playAudio() async {
+    // For asset file
+    await _audioPlayer.play(AssetSource("audio/song.mp3"));
+
+    // For online URL
+    // await _audioPlayer.play(UrlSource("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"));
+    
+    setState(() {
+      isPlaying = true;
+    });
+  }
+
+  Future<void> _pauseAudio() async {
+    await _audioPlayer.pause();
+    setState(() {
+      isPlaying = false;
+    });
+  }
+
+  Future<void> _stopAudio() async {
+    await _audioPlayer.stop();
+    setState(() {
+      isPlaying = false;
+    });
+  }
+
+  @override
+  void dispose() {
+    _audioPlayer.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Audio Player Example")),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ElevatedButton(
+              onPressed: isPlaying ? _pauseAudio : _playAudio,
+              child: Text(isPlaying ? "Pause" : "Play"),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: _stopAudio,
+              child: Text("Stop"),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
